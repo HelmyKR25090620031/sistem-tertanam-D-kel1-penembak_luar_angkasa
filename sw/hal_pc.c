@@ -160,6 +160,13 @@ void wait_vsync(void)
 uint32_t frame_count(void) { return frames; }
 uint16_t rand16(void)      { return (uint16_t)(rand() & 0xFFFF); }
 uint32_t key_last_event(void) { return last_evt; }
+
+/* Di laptop: perkiraan 'siklus 25 MHz' dari jam presisi tinggi (hanya untuk uji,
+ * bukan hasil ukur prosesor RISC-V). */
+uint32_t cycle_count(void)
+{
+    return (uint32_t)(SDL_GetPerformanceCounter() / (SDL_GetPerformanceFrequency() / 25000000u));
+}
 uint16_t sw_read(void)     { return 0; }
 
 void seg7_hex(uint16_t v)
