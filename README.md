@@ -9,6 +9,16 @@ simulasi. Tugas kelompok: membuat game di `sw/game/game.c`, mengembangkan
 antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 
 ---
+## 👥 Anggota Kelompok 01
+
+| No | Nama Anggota | NIM | Pekerjaan |
+|:--:|---|:---:|---|
+| 1 | Helmy Khairi Rauf | `25090620031` | Integrasi program utama, penggabungan modul, pengecekan build, dan pengembangan game. |
+| 2 | Fauzi Abdillah | `25090620044` | Pengembangan hardware, pembuatan modul timer, simulasi, dan pengujian sistem. |
+| 3 | Safira Nadina Zahra | `25090620039` | Pengukuran, analisis utilisasi, analisis ISA, pengolahan data, dan dokumentasi hasil pengujian. |
+| 4 | Ryanda Agusta Pratama | `25090620045` | Pembuatan sprite, pengaturan warna, desain menu, dan pengembangan antarmuka game. |
+| 5 | Rizky Ridho Maghribi | `25090620040` | Pembuatan README, dokumentasi, panduan instalasi, pengujian program, dan penyusunan laporan akhir. |
+---
 
 ## 1. Struktur folder
 
@@ -163,7 +173,10 @@ Cari komentar `[PENGEMBANGAN]` di kode VHDL:
 | `sdl2-config: command not found` | Windows: gunakan terminal **MSYS2 UCRT64**, bukan MSYS. Linux: `sudo apt install libsdl2-dev`. |
 | Program terlalu besar | Pesan dari linker: kurangi data/array besar. |
 
-## 9. Referensi
+## 9. Link Video
+https://youtu.be/07s0ze9nmIg?si=F-lssXYLqqEq6_FH
+
+## 10. Referensi
 
 - S. Harris & D. Harris, *Digital Design and Computer Architecture: RISC-V Edition*, 2021 (Bab 6, 7, 9).
 - F. Bruno, *FPGA Programming for Beginners*, 2021 (Bab 9 VGA, Bab 10 keyboard).
