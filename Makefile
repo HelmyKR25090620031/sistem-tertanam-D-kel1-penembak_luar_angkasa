@@ -83,12 +83,13 @@ HW_SRC := hw/core/rv_pkg.vhd $(PROG_VHD) hw/core/alu.vhd hw/core/regfile.vhd \
           hw/periph/vga_fb.vhd hw/periph/ps2_rx.vhd hw/periph/key_state.vhd \
           hw/top/soc.vhd hw/sim/tb_soc.vhd
 FRAMES ?= 3
+CHECK_TIMER ?= false          # true bila APP=timer_test (uji timer siklus)
 
 .PHONY: sim
 sim: $(PROG_VHD) | $(BUILD)
 	cd $(BUILD) && $(GHDL) -a --std=93c $(addprefix ../,$(HW_SRC))
 	cd $(BUILD) && $(GHDL) -e --std=93c tb_soc
-	cd $(BUILD) && $(GHDL) -r --std=93c tb_soc --ieee-asserts=disable -gCAPTURE_FRAME=$(FRAMES)
+	cd $(BUILD) && $(GHDL) -r --std=93c tb_soc --ieee-asserts=disable -gCAPTURE_FRAME=$(FRAMES) -gCHECK_TIMER=$(CHECK_TIMER)
 	$(PYTHON) tools/ppm2png.py $(BUILD)/frame.ppm $(BUILD)/frame.png 4
 
 # ---------------------------------------------------------------------------
