@@ -18,7 +18,8 @@ use std.textio.all;
 entity tb_soc is
   generic (
     CAPTURE_FRAME : integer := 3;
-    PRESS_KEY     : integer := 16#1D#     -- scancode tombol W
+    PRESS_KEY     : integer := 16#1D#;    -- scancode tombol W
+    CHECK_TIMER   : boolean := false      -- true: periksa hasil APP=timer_test (lihat timer_check)
   );
 end entity tb_soc;
 
@@ -135,6 +136,31 @@ begin
            " disimpan ke frame.ppm, 7-segment = " &
            integer'image(to_integer(unsigned(seg7))) severity note;
     done <= true;
+    wait;
+  end process;
+
+  -- ---------------------------------------------------------------------------
+  -- [TUGAS HARDWARE] Pemeriksaan otomatis timer siklus (APP=timer_test)
+  --
+  -- timer_test.c mengukur selisih CYCLE antara dua vblank berurutan lalu menulis
+  -- (selisih / 16) ke 7-segment. Satu frame VGA 640x480 = 800 x 525 = 420.000
+  -- siklus clock, jadi nilai 7-segment harus sekitar 420000/16 = 26250.
+  -- Jalankan:  make sim APP=timer_test CHECK_TIMER=true FRAMES=3
+  -- ---------------------------------------------------------------------------
+  timer_check : process
+    variable d : integer;
+  begin
+    if CHECK_TIMER then
+      wait for 45 ms;                          -- program selesai mengukur sekitar 33 ms
+      d := to_integer(unsigned(seg7));
+      report "timer_check: seg7 = " & integer'image(d) &
+             " (harapan 26000..26500) -> siklus/frame ~ " & integer'image(d * 16) severity note;
+      if d >= 26000 and d <= 26500 then
+        report "timer_check: TIMER LULUS" severity note;
+      else
+        report "timer_check: TIMER GAGAL" severity warning;
+      end if;
+    end if;
     wait;
   end process;
 
