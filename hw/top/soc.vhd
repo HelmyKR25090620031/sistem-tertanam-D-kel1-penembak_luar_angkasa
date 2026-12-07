@@ -11,6 +11,7 @@
 --   0x2000_0010  FRAME  (baca)  penghitung frame, naik 1 setiap vblank (60 Hz)
 --   0x2000_0014  RAND   (baca)  angka acak 16 bit (LFSR berjalan bebas)
 --   0x2000_0018  KEYEVT (baca)  event keyboard terakhir (lihat key_state.vhd)
+--   0x2000_0020  CYCLE  (baca)  [TUGAS HARDWARE] penghitung siklus clock 32 bit (25 MHz)
 --   0x2000_0100 - 0x2000_011C  KEYS (baca) 256 bit status tombol, 8 word
 --   [PENGEMBANGAN] periferal baru: gunakan alamat 0x2000_0020 ke atas
 --
@@ -62,6 +63,7 @@ architecture rtl of soc is
   signal frame_tick : std_logic;
   signal frame_cnt  : unsigned(31 downto 0) := (others => '0');
   signal lfsr       : std_logic_vector(15 downto 0) := x"ACE1";
+  signal cyc_cnt    : unsigned(31 downto 0) := (others => '0');   -- [TUGAS HARDWARE] timer siklus
   signal led_reg, seg_reg : std_logic_vector(15 downto 0) := (others => '0');
   signal kcode : std_logic_vector(7 downto 0);
   signal kvalid : std_logic;
@@ -141,6 +143,7 @@ begin
           when "000100" => io_dout <= std_logic_vector(frame_cnt);    -- 0x010
           when "000101" => io_dout(15 downto 0) <= lfsr;              -- 0x014
           when "000110" => io_dout <= kevt;                           -- 0x018
+          when "001000" => io_dout <= std_logic_vector(cyc_cnt);       -- 0x020 CYCLE (timer)
           when others   => null;
         end case;
       end if;
@@ -171,6 +174,21 @@ begin
         frame_cnt <= (others => '0');
       elsif frame_tick = '1' then
         frame_cnt <= frame_cnt + 1;
+      end if;
+    end if;
+  end process;
+
+  -- ---------------------------------------------------------------------------
+  -- [TUGAS HARDWARE] Timer siklus 32 bit: naik 1 setiap clock, reset bersama CPU.
+  -- Dibaca CPU di 0x2000_0020 (lw). Pada 25 MHz: 1 siklus = 40 ns, overflow ~171 detik.
+  -- ---------------------------------------------------------------------------
+  process (clk)
+  begin
+    if rising_edge(clk) then
+      if rst = '1' then
+        cyc_cnt <= (others => '0');
+      else
+        cyc_cnt <= cyc_cnt + 1;
       end if;
     end if;
   end process;
