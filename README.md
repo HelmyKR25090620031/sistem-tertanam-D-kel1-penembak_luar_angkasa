@@ -9,15 +9,15 @@ simulasi. Tugas kelompok: membuat game di `sw/game/game.c`, mengembangkan
 antarmukanya, dan mengerjakan satu tugas hardware RISC-V.
 
 ---
-## 👥 Anggota Kelompok 01
+## 👥 Anggota Kelompok 01 dan Pembagian Tugas
 
 | No | Nama Anggota | NIM | Pekerjaan |
 |:--:|---|:---:|---|
 | 1 | Helmy Khairi Rauf | `25090620031` | Integrasi program utama, penggabungan modul, pengecekan build, dan pengembangan game. |
-| 2 | Fauzi Abdillah | `25090620044` | Pengembangan hardware, pembuatan modul timer, simulasi, dan pengujian sistem. |
-| 3 | Safira Nadina Zahra | `25090620039` | Pengukuran, analisis utilisasi, analisis ISA, pengolahan data, dan dokumentasi hasil pengujian. |
-| 4 | Ryanda Agusta Pratama | `25090620045` | Pembuatan sprite, pengaturan warna, desain menu, dan pengembangan antarmuka game. |
-| 5 | Rizky Ridho Maghribi | `25090620040` | Pembuatan README, dokumentasi, panduan instalasi, pengujian program, dan penyusunan laporan akhir. |
+| 2 | Safira Nadina Zahra | `25090620039` | Pengukuran, analisis utilisasi, analisis ISA, pengolahan data, dan dokumentasi hasil pengujian. |
+| 3 | Rizky Ridho Maghribi | `25090620040` | Pembuatan README, dokumentasi, panduan instalasi, pengujian program, dan penyusunan laporan akhir. |
+| 4 | Fauzi Abdillah | `25090620044` | Pengembangan hardware, pembuatan modul timer, simulasi, dan pengujian sistem. |
+| 5 | Ryanda Agusta Pratama | `25090620045` | Pembuatan sprite, pengaturan warna, desain menu, dan pengembangan antarmuka game. |
 ---
 
 ## 1. Struktur folder
