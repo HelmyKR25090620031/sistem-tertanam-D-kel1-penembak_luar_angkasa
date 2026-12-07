@@ -1,4 +1,4 @@
-# RV32 Game Kit — Game 2D pada Prosesor RISC-V di FPGA Basys 3
+# RV32 Game Kit — Penembak Luar Angkasa pada Prosesor RISC-V di FPGA Basys 3
 
 Kit awal Proyek Akhir **Sistem Tertanam**, Sarjana Terapan Teknik Elektronika FV UNY,
 semester gasal 2026/2027. Dosen pengampu: Faris Yusuf Baktiar, M.Cs.
