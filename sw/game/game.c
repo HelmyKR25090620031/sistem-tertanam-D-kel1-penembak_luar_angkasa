@@ -61,19 +61,19 @@
 /* ---- Sprite (1 karakter = 1 piksel, '.' = transparan) -------------------- */
 /* Pemain (biru), hidung menghadap kanan */
 static const char spr_player[PH][PW + 1] = {
-    "...kbbbbbbbbbk...",
-    "...kcbbbbbbbk....",
-    "....kbbbbk.......",
-    "....kbbbbkk......",
-    "..kkbbbbbbbbbk...",
-    ".fkbbbooobcceebk.",
-    "ffkbbooobbeeeccbk",
-    ".fkbbbooobcceebk.",
-    "..kkbbbbbbbbbk...",
-    "....kbbbbkk......",
-    "....kbbbbk.......",
-    "...kcbbbbbbbk....",
-    "...kbbbbbbbbbk..."
+    "..kkkk...........",
+    "..kccbk..........",
+    "...kccbbk........",
+    "...kbbbbbkk......",
+    "ffkkbbbbbbbkk....",
+    "ffobbbbccccbbkk..",
+    "ffobbbbceeeeeewkk",
+    "ffobbbbccccbbkk..",
+    "ffkkbbbbbbbkk....",
+    "...kbbbbbkk......",
+    "...kccbbk........",
+    "..kccbk..........",
+    "..kkkk..........."
 };
 
 /* Musuh merah (berat, dua meriam abu-abu), hidung menghadap kiri */
@@ -83,13 +83,13 @@ static const char spr_red[RH][RW + 1] = {
     "...dGGGGGGGGd..",
     "...dggggggggd..",
     "....drrrrrrd...",
-    "..ddrrrrrrrrrd.",
-    ".drrrRrrrrrrrrd",
-    ".dGrrRRrrcccrrd",
-    "GGGrRRRrceeerrd",
-    ".dGrrRRrrcccrrd",
-    ".drrrRrrrrrrrrd",
-    "..ddrrrrrrrrrd.",
+    "..ddrrrpprrrrd.",
+    ".drrrRrrpppprrd",
+    ".dGrrRRrrmmmrrd",
+    "GGGrRRRrmeeemrd",
+    ".dGrrRRrrmmmrrd",
+    ".drrrRrrpppprrd",
+    "..ddrrrpprrrrd.",
     "....drrrrrrd...",
     "...dggggggggd..",
     "...dGGGGGGGGd.."
@@ -99,17 +99,17 @@ static const char spr_red[RH][RW + 1] = {
 #define YW 15
 #define YH 11
 static const char spr_yel[YH][YW + 1] = {
-    "..........nyyn.",
-    ".........nyYYyn",
-    "...nGGGnyyyyyn.",
-    "..nnyyyyyyyyyyn",
-    ".nyyyYYyyyYYyyn",
-    "GGnyyyeeYyyyyon",
-    ".nyyyYYyyyYYyyn",
-    "..nnyyyyyyyyyyn",
-    "...nGGGnyyyyyn.",
-    ".........nyYYyn",
-    "..........nyyn."
+    "............nyn",
+    "...........nyyn",
+    "..nGGn....nyYyn",
+    ".nGyyynnnnyyyyn",
+    "nyyyYYyyyyYYyyn",
+    "GGyyyeeYyyyyyon",
+    "nyyyYYyyyyYYyyn",
+    ".nGyyynnnnyyyyn",
+    "..nGGn....nyYyn",
+    "...........nyyn",
+    "............nyn"
 };
 
 /* Tabel jenis musuh: 0 = merah, 1 = kuning */
@@ -129,6 +129,7 @@ static void pal_init(void)
     pal['g'] = 0x6D;  pal['G'] = 0xB6;
     pal['r'] = 0xE0;  pal['R'] = 0x80;  pal['d'] = 0x60;
     pal['y'] = 0xFC;  pal['Y'] = 0xD0;  pal['n'] = 0x94;
+    pal['p'] = 0xA3;  pal['m'] = 0xE3;                 /* ungu dan magenta (musuh merah) */
 }
 
 /* ---- Tipe data ------------------------------------------------------------ */
@@ -569,9 +570,9 @@ static void draw_menu_static(game_t *g)
     fb_clear(COLOR_BLACK);
     for (int i = 0; i < 40; i++)
         fb_pixel(rnd(SCREEN_W), rnd(SCREEN_H), (i & 1) ? 0x49 : 0x92);
-    ctext(8,  "SPACE",   COLOR_YELLOW, 3);
-    ctext(28, "SHOOTER", COLOR_CYAN,   3);
-    ctext(50, NAMA_KELOMPOK, COLOR_GRAY, 1);
+    ctext(8,  "SPACE",   COLOR_CYAN,   3);
+    ctext(28, "SHOOTER", COLOR_YELLOW, 3);
+    ctext(50, NAMA_KELOMPOK, COLOR_GREEN, 1);
     draw_spr(16,  62, &spr_player[0][0], PW, PH, 0, 0, 0, 0, 0);
     draw_spr(100, 60, &spr_red[0][0],    RW, RH, 0, 0, 0, 0, 0);
     draw_spr(126, 66, &spr_yel[0][0],    YW, YH, 0, 0, 0, 0, 0);
@@ -586,16 +587,16 @@ static void draw_end_static(const game_t *g, int win)
     fb_clear(COLOR_BLACK);
     if (win) {
         ctext(14, "MENANG!", COLOR_GREEN, 3);
-        ctext(40, "SEMUA GELOMBANG SELESAI", COLOR_WHITE, 1);
+        ctext(40, "BUMI SELAMAT DARI SERANGAN", COLOR_WHITE, 1);
     } else {
         ctext(14, "GAME OVER", COLOR_RED, 3);
-        ctext(40, "PERTAHANAN JEBOL", COLOR_WHITE, 1);
+        ctext(40, "BUMI DALAM BAHAYA", COLOR_WHITE, 1);
     }
     ctext(56, "SKOR AKHIR", COLOR_GRAY, 1);
     cnumber(64, g->score, COLOR_YELLOW);
     ctext(78, "SKOR TERTINGGI", COLOR_GRAY, 1);
     cnumber(86, g_hi, COLOR_YELLOW);
-    ctext(110, "ESC: MENU", COLOR_DARKGRAY, 1);
+    ctext(110, "ESC: KEMBALI KE MENU", COLOR_DARKGRAY, 1);
 }
 
 static void draw_blink(game_t *g, int y, const char *s)
